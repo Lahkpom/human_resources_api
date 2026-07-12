@@ -15,7 +15,7 @@ public class Department {
 
     @Override
     public String toString () {
-        return String.format("%s Department {%d employees}", this.name, this.employees.length);
+        return String.format("%s Department {%d employees}", this.name, this.getActiveEmployees().length);
     }
 
     public String printEmployees () {

@@ -14,6 +14,13 @@ public class Main {
         Employee[] empD1 = new Employee[] {
                 new Employee("e1", 10),
                 new Employee("e2", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
+                new Employee("e3", 10),
                 new Employee("e3", 10)
         };
 
@@ -40,6 +47,15 @@ public class Main {
         System.out.println("################################################################################");
 
         System.out.println("Cantidad total de empleados creados: " + Employee.createdEmployees());
+
+        System.out.println("################################################################################");
+
+        System.out.println("Buscar empleado con ID = 5: " + d2.getEmployeeById(5));
+
+        System.out.println("################################################################################");
+
+        System.out.println("Cantidad total de salario del Department " + d1.getName() + ": " + d1.getTotalSalary());
+        System.out.println("Promedio de salario del Department " + d1.getName() + ": " + d1.getAverageSalary());
 
         System.out.println("################################################################################");
         System.out.println("Application Ended...");
