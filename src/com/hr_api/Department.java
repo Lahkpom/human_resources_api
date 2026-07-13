@@ -43,8 +43,8 @@ public class Department {
     }
 
     public Employee[] getActiveEmployees() {
-        Employee[]  activeEmployees = new Employee[amountEmployees];
         int         counter         = 0;
+        Employee[]  activeEmployees = new Employee[amountEmployees];
 
         for (Employee emp: this.employees) {
             if (emp != null) activeEmployees[counter++] = emp;
@@ -58,23 +58,21 @@ public class Department {
     }
 
     public void addEmployee (Employee emp) throws ArrayIndexOutOfBoundsException {
-        if (this.amountEmployees == MAX_EMPLOYEE_CAPACITY) throw new ArrayIndexOutOfBoundsException(String.format("La capacidad de empleados del Departamento %s está completa.", this.name));
+        if (this.amountEmployees == MAX_EMPLOYEE_CAPACITY) throw new ArrayIndexOutOfBoundsException(String.format("La capacidad de empleados del Departamento %s está completa. No se ha podido añadir al empleado %s", this.name, emp.toString()));
 
-        this.employees[this.amountEmployees] = emp;
-        this.amountEmployees++;
-    }
-
-    public Employee getEmployeeById (int employeeId) {
-        Employee result = null;
-
-        for (Employee emp: this.getActiveEmployees()) {
-            if (emp.getEmployeeId() == employeeId) {
-                result = emp;
+        for (Employee field: this.employees) {
+            if (field == null) {
+                this.employees[this.amountEmployees++] = emp;
                 break;
             }
         }
+    }
 
-        return result;
+    public Employee getEmployeeById (int employeeId) {
+        for (Employee emp: this.getActiveEmployees()) {
+            if (emp.getEmployeeId() == employeeId) return emp;
+        }
+        return null;
     }
 
     public double getTotalSalary () {
@@ -88,8 +86,6 @@ public class Department {
     }
 
     public double getAverageSalary () {
-        double total = this.getTotalSalary();
-
-        return this.amountEmployees > 0 ? (total / this.amountEmployees) : 0;
+        return this.amountEmployees > 0 ? (this.getTotalSalary() / this.amountEmployees) : 0;
     }
 }

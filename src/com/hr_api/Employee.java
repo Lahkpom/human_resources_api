@@ -19,7 +19,7 @@ public class Employee {
         return String.format("Employee { employeeId = %d, name = '%s', salary = %.2f}", employeeId, name, salary);
     }
 
-    public static int createdEmployees () {
+    public static int lastID () {
         return serialId;
     }
 
