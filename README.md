@@ -42,14 +42,14 @@
     - override the toString() method to print these fields
 
 ## Department Class
-      - Create additional fields as needed, as you write methods to process Department data. All fields must be private. Your progam must no crash as a result of calling these methods
-          - Create a private Employee array field to store all Employees in a Department. The Department should have a capacity of 10 Employees
-          - Provide a method to add an Employee to the Department. Ensure the number of Employees does not exceed the Department's capacity
-          - Provide a method to return an array of all Employees in the Department. This array must not contain null values
-          - Provide a method to return the number of Employees currently in the Department
-          - Provide a method to identify an Employee based on their identification number. Return the Employee object if it exists
-          - Provide a method that returns the total salary of all Employees in the Department
-          - Provide a method that returns the average salary of Employees in the Department
+    - Create additional fields as needed, as you write methods to process Department data. All fields must be private. Your progam must no crash as a result of calling these methods
+        - Create a private Employee array field to store all Employees in a Department. The Department should have a capacity of 10 Employees
+        - Provide a method to add an Employee to the Department. Ensure the number of Employees does not exceed the Department's capacity
+        - Provide a method to return an array of all Employees in the Department. This array must not contain null values
+        - Provide a method to return the number of Employees currently in the Department
+        - Provide a method to identify an Employee based on their identification number. Return the Employee object if it exists
+        - Provide a method that returns the total salary of all Employees in the Department
+        - Provide a method that returns the average salary of Employees in the Department
 
 ## HRApp Class
     - This class contains a single main method. This is where you'll test the API you¡ve written. This includes testing for scenarios where code may be vulnerable to crashing
