@@ -1,13 +1,17 @@
 package com.hr_api;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        System.out.println("################################################################################");
-        System.out.println("Application Started...");
-        System.out.println("################################################################################");
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+public class Main {
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
+    public static void main(String[] args) {
+        logger.atInfo().log("""
+        ################################################################################
+        Application Started...
+        ################################################################################
+        """);
 
         Department d1 = new Department("d1");
 
@@ -27,11 +31,12 @@ public class Main {
 
         addEmployees(d1, empD1);
 
-        System.out.println("################################################################################");
-        System.out.println(d1);
-        System.out.println(d1.printEmployees());
-
-        System.out.println("################################################################################");
+        logger.atInfo().log("""
+        ################################################################################
+        {}
+        {}
+        ################################################################################
+        """, d1, d1.printEmployees());
 
         Department d2 = new Department("d2");
 
@@ -43,38 +48,34 @@ public class Main {
 
         addEmployees(d2, empD2);
 
-        System.out.println("################################################################################");
-        System.out.println(d2);
-        System.out.println(d2.printEmployees());
-
-        System.out.println("################################################################################");
-
-        System.out.println("Cantidad total de empleados creados: " + Employee.lastID());
-
-        System.out.println("################################################################################");
-
-        System.out.println("Buscar empleado con ID = 5: " + d1.getEmployeeById(5));
-
-        System.out.println("################################################################################");
-
-        System.out.println("Cantidad total de salario del Department " + d1.getName() + ": " + d1.getTotalSalary());
-        System.out.println("Promedio de salario del Department " + d1.getName() + ": " + d1.getAverageSalary());
-
-        System.out.println("################################################################################");
-        System.out.println("Application Ended...");
+        logger.atInfo().log("""
+        ################################################################################
+        {}
+        {}
+        ################################################################################
+        Cantidad total de empleados creados: {}
+        ################################################################################
+        Buscar empleado con ID = 5: {}
+        ################################################################################
+        Cantidad total de salario del Department {}: {}
+        Promedio de salario del Department {}: {}
+        ################################################################################
+        Application Ended...
+        ################################################################################
+        """, d2, d2.printEmployees(), Employee.lastID(), d1.getEmployeeById(5), d1.getName(), d1.getTotalSalary(), d1.getName(), d1.getAverageSalary());
     }
 
     public static void addEmployees (Department department, Employee[] employees) {
         try {
             for (Employee emp: employees) {
                 department.addEmployee(emp);
-                System.out.format("Se ha añadido correctamente al empleado %s al Departemento %s%n", emp.getName(), department.getName());
+                logger.atInfo().log("Se ha añadido correctamente al empleado {} al Departemento {}", emp.getName(), department.getName());
             }
         } catch (ArrayIndexOutOfBoundsException err) {
-            System.out.format("""
+            logger.atWarn().log("""
             !!!!!!!!!!!!!!
                 Hubo un error en 'Department.addEmployee()'
-                Error message: %s
+                Error message: {}
             !!!!!!!!!!!!!!
             """, err.getMessage());
         }

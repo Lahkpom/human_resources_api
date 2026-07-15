@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="SLF74J">
+    <CLASSES>
+      <root url="file://$USER_HOME$/libs/SLF74J" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+    <jarDirectory url="file://$USER_HOME$/libs/SLF74J" recursive="false" />
+  </library>
+</component>
